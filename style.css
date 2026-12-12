@@ -11,18 +11,22 @@
   --radius: 14px;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
 body {
   font-family: 'DM Sans', system-ui, sans-serif;
   color: var(--text);
   line-height: 1.65;
   background: var(--paper);
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-wrap: break-word;
 }
 h1, h2, h3, h4, .navbar-brand, .stat-num, .price {
   font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif;
   letter-spacing: -0.01em;
 }
 section[id], header[id] { scroll-margin-top: 70px; }
+img { max-width: 100%; }
 
 /* ===== Buttons ===== */
 .btn-accent {
@@ -138,7 +142,7 @@ section[id], header[id] { scroll-margin-top: 70px; }
 
 /* ===== Booking ===== */
 .contact-list li { margin-bottom: .75rem; }
-.contact-list i { color: var(--ink-2); background: var(--tint); width: 2.4rem; height: 2.4rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-right: .75rem; }
+.contact-list i { color: var(--ink-2); background: #fff; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-right: .75rem; }
 .booking { background: #fff; border: 1px solid #dde7e8; border-radius: 20px; padding: 2rem; box-shadow: 0 20px 50px rgba(11,46,51,.1); }
 .form-label { font-weight: 600; color: var(--ink); }
 .form-control, .form-select { padding: .7rem .9rem; border-radius: 10px; }
@@ -159,11 +163,26 @@ section[id], header[id] { scroll-margin-top: 70px; }
 .to-top { position: fixed; right: 1.25rem; bottom: 1.25rem; width: 2.8rem; height: 2.8rem; border: 0; border-radius: 50%; background: var(--accent); color: var(--ink); font-size: 1.2rem; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 999; }
 .to-top.show { opacity: 1; pointer-events: auto; }
 
-/* ===== Responsive / motion ===== */
+/* ===== Responsive ===== */
+@media (max-width: 991px) {
+  .hero { padding: 8rem 0 4.5rem; }
+  .field-panel { min-height: 0; }
+}
 @media (max-width: 767px) {
   .hero { padding: 7.5rem 0 4rem; }
   .section { padding: 4rem 0; }
+  .stat-num { font-size: 2.1rem; }
+  .booking { padding: 1.5rem; }
+  .checker { padding: 1.25rem; }
+  .hero .btn-lg { width: 100%; }
 }
+@media (max-width: 575px) {
+  .price { font-size: 2rem; }
+  .plan { padding: 1.5rem; }
+  .field-panel { padding: 1.5rem; }
+}
+
+/* ===== Reduced motion ===== */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
@@ -186,3 +205,9 @@ section[id], header[id] { scroll-margin-top: 70px; }
 .job-meta i { color: var(--ink-2); margin-right: .5rem; }
 .job-tag { display: inline-block; background: var(--tint); color: var(--ink); border-radius: 50px; padding: .15rem .75rem; font-size: .8rem; font-weight: 500; margin-bottom: .75rem; align-self: flex-start; }
 .job-card .btn { margin-top: auto; }
+
+/* ===== Fix: no sideways scrolling ===== */
+/* AOS slides elements in from the left/right; clip them inside each section so they can't widen the page */
+header, section, footer { overflow-x: clip; }
+.contact-list li, .footer li, .job-company { overflow-wrap: anywhere; }
+iframe, video, table { max-width: 100%; }

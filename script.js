@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* ---------- Stage checker in the hero ---------- */
+  /* ---------- Region checker in the hero ---------- */
   const advice = {
     europe: 'Europe often rewards skilled workers who learn the local language. We would start with a Europass CV and a language plan.',
     gulf:   'Gulf hiring is fast and employer-led. We would start with a Gulf-style CV and a check that every offer and contract is genuine.',
@@ -74,7 +74,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, { threshold: 0.6 });
   counters.forEach(c => io.observe(c));
-
 
   /* ---------- Job listings (edit this array to add or remove jobs) ---------- */
   const jobs = [
